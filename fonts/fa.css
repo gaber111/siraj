@@ -1,0 +1,38 @@
+/* أيقونات Font Awesome المستخدمة فقط (مجموعة مقتطعة) */
+.fas,.fa-solid{font-family:'Font Awesome 6 Free';font-weight:900}
+.fab,.fa-brands{font-family:'Font Awesome 6 Brands';font-weight:400}
+@font-face{font-family:'Font Awesome 6 Free';font-style:normal;font-weight:900;font-display:block;src:url(fa-solid-subset.woff2) format('woff2')}
+@font-face{font-family:'Font Awesome 6 Brands';font-style:normal;font-weight:400;font-display:block;src:url(fa-brands-subset.woff2) format('woff2')}
+.fas,.fab,.fa-solid,.fa-brands{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:var(--fa-display,inline-block);font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
+.fa-arrow-down:before{content:"\f063"}
+.fa-arrow-right:before{content:"\f061"}
+.fa-arrow-up:before{content:"\f062"}
+.fa-book-open:before{content:"\f518"}
+.fa-book-quran:before{content:"\f687"}
+.fa-bookmark:before{content:"\f02e"}
+.fa-broadcast-tower:before{content:"\f519"}
+.fa-building:before{content:"\f1ad"}
+.fa-calculator:before{content:"\f1ec"}
+.fa-calendar-days:before{content:"\f073"}
+.fa-check:before{content:"\f00c"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-circle-dot:before{content:"\f192"}
+.fa-circle-info:before{content:"\f05a"}
+.fa-ellipsis:before{content:"\f141"}
+.fa-hands-praying:before{content:"\f684"}
+.fa-heart:before{content:"\f004"}
+.fa-house:before{content:"\f015"}
+.fa-link:before{content:"\f0c1"}
+.fa-location-dot:before{content:"\f3c5"}
+.fa-microphone-lines:before{content:"\f3c9"}
+.fa-moon:before{content:"\f186"}
+.fa-mosque:before{content:"\f678"}
+.fa-palette:before{content:"\f53f"}
+.fa-pause:before{content:"\f04c"}
+.fa-play:before{content:"\f04b"}
+.fa-radio:before{content:"\f8d7"}
+.fa-sliders:before{content:"\f1de"}
+.fa-spinner:before{content:"\f110"}
+.fa-stop:before{content:"\f04d"}
+.fa-sun:before{content:"\f185"}
+.fa-whatsapp:before{content:"\f232"}

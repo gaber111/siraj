@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#04100E">
+  <title>سِـــــراج — رفيق المسلم · مواقيت الصلاة وورد القرآن والأذكار | Gaber Group</title>
+  <meta name="description" content="مواقيت الصلاة اليومية بتوقيت القاهرة مع عدّاد تنازلي لكل صلاة، وورد القرآن مع التفسير، والأذكار والسبحة، والمستشار الإسلامي اللي بيجيب الإجابة بمصدرها. من Gaber Group.">
+
+  <!-- معاينة الروابط. لو الموقع اتنقل على دومين ثابت، حوّل og:image و og:url
+       لرابط كامل من هنا، وكمان السطر بيكمّلها أوتوماتيك من location.origin وقت التشغيل. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="سِـــــراج — رفيق المسلم">
+  <meta property="og:title" content="سِـــــراج — رفيق المسلم">
+  <meta property="og:description" content="مواقيت الصلاة والإمساك والإفطار، ورد القرآن مع التفسير، الأذكار والسبحة، والمستشار الإسلامي بمصادره. من Gaber Group.">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="إمساكية رمضان ١٤٤٨ ومواقيت الصلاة من سِـــــراج">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="سِـــــراج — رفيق المسلم">
+  <meta name="twitter:description" content="مواقيت الصلاة والإمساك والإفطار، وورد القرآن مع التفسير، والأذكار، والمستشار الإسلامي بمصادره.">
+  <meta name="twitter:image" content="og-image.jpg">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+
+  <!-- إشعارات الويب: Web Push مباشر على عامل Cloudflare (بدون OneSignal) -->
+  <script src="push-client.js" defer></script>
+  <script src="push-prompt.js" defer></script>
+
+  <!-- الخطوط والأيقونات مستضافة محليًا: الموقع بيفضل شكله صح من غير إنترنت ومن غير CDN -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="fonts/fa.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <svg class="star-pattern" aria-hidden="true" width="100%" height="100%">
+    <defs>
+      <pattern id="islamic-star" width="56" height="56" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="14" y="14" width="28" height="28"></rect>
+          <rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"></rect>
+          <path d="M28 0v8M28 48v8M0 28h8M48 28h8"></path>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#islamic-star)"></rect>
+  </svg>
+
+  <!-- Hanging Lanterns -->
+  <svg class="lanterns-svg" aria-hidden="true" viewBox="0 0 390 190" fill="none" stroke="#D9B56C" stroke-width="1.4">
+    <path d="M26 0V92"></path>
+    <path d="M26 92l-12 14v30l12 14 12-14v-30z" fill="rgba(243,223,174,.22)"></path>
+    <path d="M14 106h24M14 136h24M26 150v14"></path>
+    <path d="M364 0V60"></path>
+    <path d="M364 60l-9 11v22l9 11 9-11V71z" fill="rgba(243,223,174,.22)"></path>
+    <path d="M355 71h18M355 93h18M364 104v10"></path>
+  </svg>
+
+  <!-- 3D Islamic Splash Screen -->
+  <div id="splash" class="splash-screen">
+    <video id="splash-film" class="splash-film" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="splash-3d-stage">
+      <div class="splash-3d-emblem">
+        <div class="emblem-ring ring-outer"></div>
+        <div class="emblem-ring ring-inner"></div>
+        <div class="emblem-star-3d">۞</div>
+        <div class="emblem-crescent-3d">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="url(#splashGold)">
+            <defs>
+              <linearGradient id="splashGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFF4D6"/>
+                <stop offset="50%" stop-color="#F3DFAE"/>
+                <stop offset="100%" stop-color="#B8893A"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="splash-logo">سِـــــراج</div>
+      <div class="splash-sub" id="splash-sub">رفيق المسلم · مواقيت الصلاة</div>
+      <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Iftar Cannon Overlay -->
+  <div id="cannon-overlay" class="cannon-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="arch-frame cannon-card">
+      <div class="arch-inner">
+        <div class="cannon-emoji">🌙</div>
+        <div class="cannon-title">مدفع الإفطار اضرب</div>
+        <p class="cannon-dua">ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p>
+        <button class="btn-gold" onclick="closeCannon()">تقبل الله صيامكم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Islamic Celebration Overlay (Adhkar / Tasbih / Memorial Goal) -->
+  <div id="islamic-celebration" class="cannon-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="arch-frame cannon-card celebration-card">
+      <div class="arch-inner">
+        <div class="celebration-star">۞</div>
+        <div class="cannon-title" id="celebration-title">تقبل الله ذكركم</div>
+        <p class="cannon-dua" id="celebration-msg">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+        <div class="muted-text" id="celebration-sub">بارك الله في وقتك وجعلها في ميزان حسناتك</div>
+        <button class="btn-gold" onclick="closeCelebration()">الحمد لله</button>
+      </div>
+    </div>
+  </div>
+  <!-- Quran Radio Hidden Audio Element -->
+  <audio id="quran-audio" preload="none"></audio>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Desktop / Mobile Top Header -->
+    <header class="top-header">
+      <div class="header-brand-wrap">
+        <a href="#home" class="brand-name" data-route="home" aria-label="سِـــــراج — رفيق المسلم">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="-230 -230 460 460" width="100%" height="100%"><g stroke="#E6C679" stroke-width="9.5" stroke-linecap="round"><path d="M 0 -40 V -194"/><path d="M 0 40 V 194"/><path d="M -40 0 H -194"/><path d="M 40 0 H 194"/><g stroke-width="6.1" opacity="0.6"><path d="M -28.3 -28.3 L -104.7 -104.7"/><path d="M 28.3 -28.3 L 104.7 -104.7"/><path d="M -28.3 28.3 L -104.7 104.7"/><path d="M 28.3 28.3 L 104.7 104.7"/></g></g><circle cx="0" cy="0" r="57" fill="#E6C679"/><circle cx="0" cy="0" r="22.5" fill="#FFF8E6"/></svg></span>
+          <span class="brand-text"><span class="brand-word">سِـــــراج</span><span class="brand-sub">رفيق المسلم</span></span>
+        </a>
+        <span class="header-date-mobile" id="header-date-mobile"></span>
+      </div>
+
+      <nav class="desktop-nav" id="desktop-nav" aria-label="التنقل الرئيسي">
+        <div class="d-nav-slider" id="d-nav-slider" aria-hidden="true"></div>
+        <button class="nav-tab active" data-route="home">الرئيسية</button>
+        <button class="nav-tab ramadan-only" data-route="imsakiya">الإمساكية</button>
+        <button class="nav-tab" data-route="qurani">قرآني</button>
+        <button class="nav-tab" data-route="adhkar">أذكاري</button>
+        <button class="nav-tab" data-route="rafiq">سِـــــراج</button>
+        <button class="nav-tab" data-route="more">المزيد</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-date-desktop" id="header-date-desktop"></span>
+        <div class="quick-controls">
+          <span class="city-pill static-city"><i class="fas fa-location-dot"></i> القاهرة</span>
+          <button id="radio-header-btn" class="circle-icon-btn" title="إذاعة القرآن الكريم" aria-label="إذاعة القرآن الكريم">
+            <i class="fas fa-radio"></i>
+          </button>
+          <div class="theme-dropdown-wrap" id="theme-dropdown-wrap">
+            <button id="theme-header-btn" class="circle-icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر" aria-expanded="false">
+              <i class="fas fa-palette" id="theme-icon"></i>
+            </button>
+            <div id="theme-menu" class="theme-menu" hidden>
+              <button class="theme-opt-btn" data-theme-choice="dark" onclick="selectTheme('dark', event)">
+                <i class="fas fa-moon"></i> <span>ليلي (زمردي)</span>
+              </button>
+              <button class="theme-opt-btn" data-theme-choice="light" onclick="selectTheme('light', event)">
+                <i class="fas fa-sun"></i> <span>نهاري (مشرق)</span>
+              </button>
+              <button class="theme-opt-btn" data-theme-choice="reading" onclick="selectTheme('reading', event)">
+                <i class="fas fa-book-open"></i> <span>وضع القراءة (داكن مريح)</span>
+              </button>
+            </div>
+          </div>
+          <button class="circle-icon-btn mobile-more-btn" data-route="more" title="المزيد" aria-label="المزيد">
+            <i class="fas fa-ellipsis"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- View Container -->
+    <main id="app-main" class="app-main">
+      <!-- ==================== 1. الرئيسية (HOME) ==================== -->
+      <section id="view-home" class="view active">
+        <h1 class="sr-only">سِـــــراج — رفيق المسلم: مواقيت الصلاة اليومية وورد القرآن والأذكار</h1>
+        <div id="eid-banner" class="arch-frame eid-arch" hidden>
+          <div class="arch-inner eid-inner">
+            <div class="eid-badge">◆ عيد فطر مبارك ١٤٤٨ ◆</div>
+            <h2 class="page-title">كل عام وأنتم بخير</h2>
+            <p class="muted-text">تقبل الله منا ومنكم صالح الأعمال · من أسرة Gaber Group</p>
+            <button class="btn-gold" onclick="openGreetingModal()">صمم كارت تهنئة العيد</button>
+          </div>
+        </div>
+
+        <div class="home-top-grid">
+          <!-- Column 1: Countdown Arch Card -->
+          <section class="arch-frame countdown-arch" id="tilt-card">
+            <div class="arch-inner countdown-inner">
+              <div id="pre-ramadan-pill" class="pre-ramadan-pill" hidden>
+                <span>باقي على رمضان ١٤٤٨:</span>
+                <strong id="days-to-ramadan">--</strong>
+                <span>يوم</span>
+              </div>
+
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="مؤشر الوقت المتبقي للصلاة">
+                  <circle cx="120" cy="120" r="116" stroke="#D9B56C" stroke-width="1" stroke-dasharray="1 7"></circle>
+                  <circle cx="120" cy="120" r="104" stroke="rgba(243,223,174,.16)" stroke-width="7"></circle>
+                  <circle id="progress-circle" cx="120" cy="120" r="104" stroke="#E6C679" stroke-width="7" stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="180" transform="rotate(-90 120 120)"></circle>
+                  <circle cx="120" cy="120" r="90" stroke="rgba(217,181,108,.45)" stroke-width="1"></circle>
+                </svg>
+                <div class="dot-orbit" id="dot-container">
+                  <span class="orbit-dot" id="progress-dot"></span>
+                </div>
+                <div class="ring-center">
+                  <svg class="ring-crescent" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#E6C679">
+                    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+                  </svg>
+                  <div class="ring-status" id="status-label">باقي على الإفطار</div>
+                  <div class="ring-timer" id="p-timer">--:--:--</div>
+                  <div class="ring-prayer" id="p-name">المغرب --:--</div>
+                </div>
+              </div>
+
+              <div class="fasting-meta ramadan-only">
+                <span>الإمساك غداً <strong id="tomorrow-imsak">--:--</strong></span>
+                <span class="diamond-sep" aria-hidden="true">◆</span>
+                <span>الصيام <strong id="fasting-duration">--</strong></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Column 2: 8 Prayer Arch Tiles + Smart Dua + Adhkar CTA -->
+          <div class="home-middle-col">
+            <div class="prayer-tiles-grid" id="prayer-tiles-grid"></div>
+
+            <div class="glass-card dua-box">
+              <div class="gold-kicker" id="dynamic-dua-title">◆ دعاء الإفطار ◆</div>
+              <div class="dua-arabic" id="daily-dua">ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div>
+              <div class="dua-source" id="daily-dua-source">رواه أبو داود</div>
+            </div>
+
+            <button class="adhkar-banner-btn" data-route="adhkar">
+              <span id="adhkar-cta-text">حان وقت أذكار المساء</span>
+              <span class="cta-action">ابدأ الآن</span>
+            </button>
+          </div>
+
+          <!-- Column 3 (Desktop): 10-Day Imsakiya Preview -->
+          <section class="glass-card home-imsakiya-preview ramadan-only">
+            <h2 class="section-ruqaa-title">إمساكية رمضان ١٤٤٨</h2>
+            <div class="mini-table-wrap">
+              <table class="ramadan-table">
+                <thead>
+                  <tr>
+                    <th>رمضان</th>
+                    <th>الإمساك</th>
+                    <th>الفجر</th>
+                    <th>المغرب</th>
+                    <th>العشاء</th>
+                  </tr>
+                </thead>
+                <tbody id="home-preview-tbody"></tbody>
+              </table>
+            </div>
+            <div class="center-link-row">
+              <button class="inline-link" data-route="imsakiya">عرض الشهر كاملاً</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Home Highlights Row (3 Arch Cards) -->
+        <div class="home-cards-row">
+          <section class="mini-arch-card">
+            <div class="gold-kicker" id="home-ayah-ref">قرآني · البقرة ١٨٥</div>
+            <div class="quran-verse-sm" id="home-ayah-text">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ</div>
+            <button class="inline-link" data-route="qurani" id="home-khatma-link">أكمل الورد · الجزء ١ من ٣٠</button>
+          </section>
+
+          <section class="mini-arch-card">
+            <div class="gold-kicker">سِـــــراج · <span id="home-zady-cat">موقف من السيرة</span></div>
+            <div class="card-heading-gold" id="home-zady-title">غزوة بدر الكبرى</div>
+            <div class="card-body-text" id="home-zady-desc">وقعت في السابع عشر من رمضان في السنة الثانية للهجرة.</div>
+            <button class="inline-link" data-route="rafiq">استكشف سِـــــراج</button>
+          </section>
+
+          <section class="mini-arch-card card-gold-tint ramadan-only">
+            <div class="ruqaa-lg-gold">رمضان كريم</div>
+            <div class="card-body-text">كارت تهنئة باسمك من Gaber Group</div>
+            <button class="btn-gold" onclick="openGreetingModal()">صمم كارتك</button>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== 2. الإمساكية (IMSAKIYA) ==================== -->
+      <section id="view-imsakiya" class="view ramadan-only">
+        <div class="view-header-center">
+          <h2 class="page-title">◆ إمساكية رمضان ١٤٤٨ ◆</h2>
+        </div>
+
+        <div class="imsakiya-halves" id="imsakiya-tables-container"></div>
+
+        <div class="action-pills-row">
+          <button class="btn-gold" onclick="exportImsakiyaPDF()">تحميل PDF / طباعة</button>
+          <button class="btn-outline-gold" onclick="shareImsakiyaImage()">مشاركة كصورة</button>
+          <button class="btn-outline-gold" onclick="downloadImsakiyaICS()">إضافة للتقويم</button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. قرآني (QURANI REDESIGNED) ==================== -->
+      <section id="view-qurani" class="view">
+        <div class="qurani-top-bar">
+          <h2 class="page-title">◆ قرآني ◆</h2>
+          <p class="muted-center">وردك اليومي، المصحف الشريف، التفسير، وإذاعة القرآن في مكان واحد</p>
+        </div>
+
+        <!-- Primary Action Strip (Top so Mobile users reach Mushaf & Radio immediately) -->
+        <div class="qurani-hero-actions">
+          <button class="btn-gold qurani-mushaf-cta" data-route="mushaf">
+            <i class="fas fa-book-quran"></i>
+            <span>فتح المصحف الشريف · السور والتلاوة</span>
+          </button>
+
+          <div class="glass-card radio-player-card">
+            <div class="radio-info">
+              <i class="fas fa-radio radio-badge-icon"></i>
+              <div>
+                <div class="radio-title-txt">إذاعة القرآن الكريم</div>
+                <div class="muted-text" id="radio-status-txt">بث مباشر · القاهرة</div>
+              </div>
+            </div>
+            <button class="btn-outline-gold btn-sm radio-sync-btn" onclick="toggleRadio()">
+              <i class="fas fa-play" id="qurani-radio-icon"></i>
+              <span class="radio-btn-label">تشغيل الإذاعة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="qurani-layout">
+          <!-- Ayah of the Day + Integrated Insights -->
+          <div class="qurani-main-col">
+            <section class="arch-frame">
+              <div class="arch-inner ayah-arch-inner">
+                <div class="gold-kicker" id="qurani-ayah-ref">آية اليوم · البقرة ١٨٥</div>
+                <div class="quran-verse-lg" id="qurani-ayah-text">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ</div>
+
+                <div class="ayah-tabs-grid" id="ayah-aspect-tabs">
+                  <button class="arch-tab-btn active" data-aspect="tafsir">التفسير الميسر</button>
+                  <button class="arch-tab-btn" data-aspect="nuzul">أسباب النزول</button>
+                  <button class="arch-tab-btn" data-aspect="tadabbur">التدبرات</button>
+                  <button class="arch-tab-btn" data-aspect="life">في حياتنا</button>
+                </div>
+
+                <div class="ayah-tafsir-box" id="qurani-ayah-detail"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Continue Reading & Journal -->
+          <div class="qurani-side-col">
+            <section class="glass-card khatma-card">
+              <div class="khatma-head">
+                <b>مواصلة قراءة القرآن</b>
+                <span class="gold-text" id="khatma-juz-label">سورة الفاتحة · ١ من ١١٤</span>
+              </div>
+              <div class="khatma-bar-bg">
+                <div class="khatma-bar-fill" id="khatma-bar-fill" style="width: 1%"></div>
+              </div>
+              <div class="muted-text" id="khatma-motivation">ابدأ وردك اليومي — كل حرف بحسنة والحسنة بعشر أمثالها!</div>
+              <div class="khatma-actions">
+                <button class="btn-gold flex-1" id="khatma-continue-btn" onclick="continueBookmarkedSurah()">
+                  <i class="fas fa-book-open"></i> أكمل القراءة
+                </button>
+              </div>
+            </section>
+
+            <section class="glass-card journal-card">
+              <label for="qurani-notes" class="journal-label">خواطري وفوائدي</label>
+              <textarea id="qurani-notes" class="gold-textarea" rows="5" placeholder="اكتب ما تدبرته اليوم... (يُحفظ تلقائياً)"></textarea>
+              <div class="saved-indicator" id="notes-saved-status">محفوظ على جهازك</div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3B. المصحف الشريف (MUSHAF FULL-WIDTH + DRAWER) ==================== -->
+      <section id="view-mushaf" class="view">
+        <div class="mushaf-toolbar">
+          <button class="btn-outline-gold btn-sm" data-route="qurani">
+            <i class="fas fa-arrow-right"></i> قرآني
+          </button>
+
+          <button class="btn-gold surah-drawer-trigger" onclick="toggleSurahDrawer()">
+            <i class="fas fa-book-quran"></i>
+            <span id="drawer-surah-btn-label">فهرس السور · الفاتحة</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <button class="btn-outline-gold btn-sm" onclick="saveMushafBookmark()" id="mushaf-bookmark-btn">
+            <i class="fas fa-bookmark"></i> حفظ العلامة
+          </button>
+        </div>
+
+        <!-- Collapsible Surah Drawer (Closes automatically when Surah is picked!) -->
+        <div id="surah-drawer-backdrop" class="drawer-backdrop" hidden onclick="closeSurahDrawer()"></div>
+        <aside id="surah-drawer" class="surah-drawer" aria-label="قائمة سور القرآن الكريم" hidden>
+          <div class="drawer-head">
+            <span class="ruqaa-lg-gold" style="font-size:24px"><i class="fas fa-book-quran"></i> فهرس السور</span>
+            <button class="modal-close-btn" style="position:static" onclick="closeSurahDrawer()" aria-label="إغلاق">&times;</button>
+          </div>
+          <input type="search" id="surah-search" class="gold-search" aria-label="ابحث عن سورة" placeholder="ابحث عن سورة بالاسم أو الرقم...">
+          <div class="surah-list" id="surah-list"></div>
+        </aside>
+
+        <!-- Full-Width Mushaf Reading Surface -->
+        <section class="arch-frame mushaf-full-frame">
+          <div class="arch-inner mushaf-full-inner">
+            <div class="mushaf-surah-head">
+              <h2 class="section-ruqaa-title" id="mushaf-surah-title" style="font-size:32px">سورة الفاتحة</h2>
+              <div class="muted-text" id="mushaf-surah-meta">مكية · ٧ آيات · رقم ١</div>
+            </div>
+
+            <!-- Reciter & Synchronized Audio Player Bar -->
+            <div class="mushaf-audio-bar">
+              <div class="reciter-select-wrap">
+                <label for="reciter-selector" class="muted-text"><i class="fas fa-microphone-lines"></i> القارئ:</label>
+                <select id="reciter-selector" class="city-pill reciter-select" aria-label="اختر القارئ"></select>
+              </div>
+              <div class="audio-controls-wrap">
+                <button class="btn-gold btn-sm" id="mushaf-audio-btn" onclick="toggleSurahAudio()">
+                  <i class="fas fa-play" id="mushaf-audio-icon"></i>
+                  <span id="mushaf-audio-label">استماع للسورة</span>
+                </button>
+                <span class="ayah-sync-badge muted-text" id="ayah-sync-status">مزامنة بالآية</span>
+              </div>
+              <audio id="surah-audio" preload="none"></audio>
+            </div>
+
+            <!-- Clear Tafsir Hint & Quick Jump -->
+            <div class="tafsir-hint-banner">
+              <span><i class="fas fa-circle-info"></i> اضغط على أي آية لقراءة تفسيرها فوراً أو انتقل للتفسير الكامل</span>
+              <button class="btn-outline-gold btn-sm" onclick="jumpToTafsirSection()">
+                التفسير <i class="fas fa-arrow-down"></i>
+              </button>
+            </div>
+
+            <div id="mushaf-bismillah" class="bismillah-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+            <div id="mushaf-verses" class="mushaf-verses-text"></div>
+
+            <div class="mushaf-bottom-actions">
+              <button class="btn-outline-gold" id="mushaf-tafsir-btn" onclick="toggleSurahTafsir()">
+                <i class="fas fa-book-open"></i> عرض التفسير الميسر آية بآية
+              </button>
+            </div>
+
+            <!-- Structured Ayah-by-Ayah Tafsir Container -->
+            <div id="mushaf-tafsir-panel" class="mushaf-tafsir-panel" hidden>
+              <div class="tafsir-panel-head">
+                <span class="gold-kicker">◆ التفسير الميسر · آية بآية ◆</span>
+                <button class="btn-outline-gold btn-sm" onclick="scrollToMushafReading()">
+                  العودة للقراءة <i class="fas fa-arrow-up"></i>
+                </button>
+              </div>
+              <div id="mushaf-tafsir-content" class="tafsir-cards-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Floating Back to Reading Button when scrolled into Tafsir -->
+        <button id="back-to-reading-btn" class="floating-read-btn" hidden onclick="scrollToMushafReading()">
+          <i class="fas fa-arrow-up"></i>
+          <span>العودة للقراءة</span>
+        </button>
+      </section>
+
+      <!-- ==================== 4. أذكاري (ADHKAR + TASBIH + DECEASED MEMORIAL) ==================== -->
+      <section id="view-adhkar" class="view">
+        <h2 class="page-title">◆ أذكاري والسبحة ◆</h2>
+
+        <!-- Top Sub-Mode Switcher: Adhkar vs Tasbih vs Memorial -->
+        <div class="adhkar-subtabs">
+          <button class="adhkar-mode-btn active" id="tab-adhkar-list" onclick="switchAdhkarSection('adhkar')">
+            <i class="fas fa-hands-praying"></i> الأذكار والأدعية
+          </button>
+          <button class="adhkar-mode-btn" id="tab-tasbih-pro" onclick="switchAdhkarSection('tasbih')">
+            <i class="fas fa-circle-dot"></i> السبحة الإلكترونية
+          </button>
+          <button class="adhkar-mode-btn" id="tab-memorial" onclick="switchAdhkarSection('memorial')">
+            <i class="fas fa-heart"></i> صدقة جارية للمتوفي
+          </button>
+        </div>
+
+        <!-- SUBSECTION A: ADHKAR -->
+        <div id="section-adhkar-list" class="adhkar-section">
+          <div class="adhkar-controls-bar">
+            <div class="adhkar-cat-pills">
+              <button class="wird-chip done" data-adhkar-cat="morning" onclick="setAdhkarMode('morning')">أذكار الصباح</button>
+              <button class="wird-chip" data-adhkar-cat="evening" onclick="setAdhkarMode('evening')">أذكار المساء</button>
+              <button class="wird-chip" data-adhkar-cat="prayer" onclick="setAdhkarMode('prayer')">أذكار الصلاة</button>
+              <button class="wird-chip" data-adhkar-cat="prophetic" onclick="setAdhkarMode('prophetic')">أدعية النبي ﷺ</button>
+              <button class="wird-chip" data-adhkar-cat="sleep" onclick="setAdhkarMode('sleep')">أذكار النوم</button>
+              <button class="wird-chip" data-adhkar-cat="ramadan" onclick="setAdhkarMode('ramadan')">أدعية رمضانية</button>
+            </div>
+
+            <div class="display-mode-toggle">
+              <button class="btn-outline-gold btn-sm active-mode" id="disp-all-btn" onclick="setAdhkarDisplayMode('all')">عرض الكل</button>
+              <button class="btn-outline-gold btn-sm" id="disp-seq-btn" onclick="setAdhkarDisplayMode('sequential')">بطاقة تلو الأخرى</button>
+            </div>
+          </div>
+
+          <div id="adhkar-cards-container"></div>
+        </div>
+
+        <!-- SUBSECTION B: PRO TASBIH (GOAL 100) -->
+        <div id="section-tasbih-pro" class="adhkar-section" hidden>
+          <section class="arch-frame tasbih-pro-frame">
+            <div class="arch-inner tasbih-pro-inner">
+              <div class="tasbih-phrase-pills" id="tasbih-phrase-pills"></div>
+
+              <div class="tasbih-target-row">
+                <span class="glass-card stat-pill">الهدف اليومي: <strong class="gold-text">١٠٠ تسبيحة</strong></span>
+              </div>
+
+              <div class="tasbih-dial-wrap">
+                <svg class="tasbih-ring-svg" viewBox="0 0 220 220">
+                  <circle cx="110" cy="110" r="100" stroke="rgba(243,223,174,0.16)" stroke-width="6" fill="none"></circle>
+                  <circle id="tasbih-progress-ring" cx="110" cy="110" r="100" stroke="#E6C679" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="628.3" stroke-dashoffset="628.3" transform="rotate(-90 110 110)"></circle>
+                </svg>
+                <button id="tasbih-counter-btn" class="tasbih-orb-pro" onclick="incrementTasbih()" aria-label="سبّح">
+                  <span id="tasbih-count-num">٠</span>
+                  <small id="tasbih-target-label">من ١٠٠</small>
+                </button>
+              </div>
+
+              <div class="tasbih-stats-row">
+                <div class="glass-card stat-pill">الدورة: <strong id="tasbih-cycle-num">١</strong></div>
+                <div class="glass-card stat-pill">الإجمالي: <strong id="tasbih-total-num">٠</strong></div>
+              </div>
+
+              <div class="action-pills-row">
+                <button class="btn-outline-gold" onclick="resetTasbih()">تصفير العداد</button>
+                <button class="btn-gold" onclick="openDuaNotebook()">دفتر دعواتي</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SUBSECTION C: DECEASED MEMORIAL / SADAQAH JARIYAH -->
+        <div id="section-memorial" class="adhkar-section" hidden>
+          <!-- Step 1: Setup Form -->
+          <section id="memorial-setup-card" class="arch-frame memorial-frame">
+            <div class="arch-inner memorial-inner">
+              <div class="gold-kicker">◆ صدقة جارية وحلقة ذكر للمتوفي ◆</div>
+              <h2 class="section-ruqaa-title" style="font-size:28px">أنشئ صفحة ذكر ودعاء خاصة بالمتوفي</h2>
+              <p class="muted-center">أدخل الاسم والنوع وحدد الهدف، ويمكنك إضافة صورة اختيارية لتظهر صفحة فخمة جاهزة للمشاركة.</p>
+
+              <form id="memorial-form" class="memorial-form" onsubmit="createMemorialPage(event)">
+                <div class="form-field">
+                  <label for="memorial-name-input">اسم الشخص (المتوفي / المتوفية)</label>
+                  <input id="memorial-name-input" type="text" class="gold-input" required placeholder="مثال: الحاج محمد أحمد">
+                </div>
+
+                <div class="form-field">
+                  <label>النوع (لتخصيص صيغة الدعاء)</label>
+                  <div class="gender-toggle-row">
+                    <label class="gender-option">
+                      <input type="radio" name="memorial-gender" value="male" required checked>
+                      <span>ذكر (رحمه الله)</span>
+                    </label>
+                    <label class="gender-option">
+                      <input type="radio" name="memorial-gender" value="female" required>
+                      <span>أنثى (رحمها الله)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label>الهدف المطلوب للذكر</label>
+                  <div class="gender-toggle-row">
+                    <label class="gender-option">
+                      <input type="radio" name="memorial-goal" value="50">
+                      <span>٥٠</span>
+                    </label>
+                    <label class="gender-option">
+                      <input type="radio" name="memorial-goal" value="100" checked>
+                      <span>١٠٠</span>
+                    </label>
+                    <label class="gender-option">
+                      <input type="radio" name="memorial-goal" value="200">
+                      <span>٢٠٠</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="memorial-photo-input">صورة الشخص (اختياري)</label>
+                  <input id="memorial-photo-input" type="file" accept="image/*" class="gold-input" style="padding:10px 14px" onchange="handleMemorialPhotoUpload(event)">
+                </div>
+
+                <div class="form-field">
+                  <label for="memorial-dhikr-select">نوع حلقة الذكر</label>
+                  <select id="memorial-dhikr-select" class="gold-input">
+                    <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">حلقة استغفار (أستغفر الله العظيم)</option>
+                    <option value="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ">حلقة تسبيح (سبحان الله وبحمده)</option>
+                    <option value="لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ">حلقة تهليل (لا إله إلا الله)</option>
+                    <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">صلاة على النبي ﷺ</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-gold w-full">إنشاء صفحة الصدقة الجارية</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Step 2: Generated Luxury Islamic Memorial View -->
+          <section id="memorial-active-card" class="arch-frame memorial-frame" hidden>
+            <div class="arch-inner memorial-inner">
+              <div class="gold-kicker">◆ صدقة جارية على روح ◆</div>
+
+              <div id="memorial-photo-wrap" class="memorial-photo-frame" hidden>
+                <img id="memorial-photo-img" alt="صورة المتوفي">
+              </div>
+
+              <h2 class="memorial-person-name" id="memorial-display-name">--</h2>
+              <div class="muted-text" id="memorial-subtitle">اللهم اجعله في ميزان حسناته</div>
+
+              <div class="glass-card memorial-dua-card">
+                <div class="gold-kicker" id="memorial-dua-label">دعاء للمتوفي</div>
+                <div class="scheherazade-md" id="memorial-dua-text"></div>
+              </div>
+
+              <div class="memorial-tasbih-box">
+                <div class="gold-kicker" id="memorial-dhikr-phrase">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</div>
+                <div class="tasbih-dial-wrap">
+                  <svg class="tasbih-ring-svg" viewBox="0 0 220 220">
+                    <circle cx="110" cy="110" r="100" stroke="rgba(243,223,174,0.16)" stroke-width="6" fill="none"></circle>
+                    <circle id="memorial-progress-ring" cx="110" cy="110" r="100" stroke="#E6C679" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="628.3" stroke-dashoffset="628.3" transform="rotate(-90 110 110)"></circle>
+                  </svg>
+                  <button id="memorial-orb-btn" class="tasbih-orb-pro memorial-orb" onclick="incrementMemorialCount()">
+                    <span id="memorial-count-num">٠</span>
+                    <small id="memorial-goal-label">من ١٠٠</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="action-pills-row">
+                <button class="btn-gold" onclick="shareMemorialWhatsApp()">
+                  <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
+                </button>
+                <button class="btn-outline-gold" onclick="copyMemorialLink()">
+                  <i class="fas fa-link"></i> <span id="copy-memorial-label">نسخ رابط المتوفي</span>
+                </button>
+                <button class="btn-gold" onclick="editMemorialSetup()">
+                  <i class="fas fa-sparkles"></i> أنشئ سبحتك الخاصة
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== 5. سِـــــراج (SIRAJ + REAL AI CHATBOT) ==================== -->
+      <section id="view-rafiq" class="view">
+        <div class="zady-head">
+          <h2 class="page-title" id="zady-page-title">◆ سِـــــراج · ١ رمضان ◆</h2>
+          <div class="zady-day-switcher ramadan-only">
+            <button class="btn-outline-gold btn-sm" id="zady-prev-btn" onclick="changeZadyDay(-1)">اليوم السابق</button>
+            <span class="glass-card stat-pill" id="zady-day-badge">١ رمضان</span>
+            <button class="btn-outline-gold btn-sm" id="zady-next-btn" onclick="changeZadyDay(1)">اليوم التالي</button>
+          </div>
+        </div>
+
+        <!-- Smart Real AI Islamic Chatbot Section (5 Questions / 24h) -->
+        <section class="glass-card chatbot-card">
+          <div class="chatbot-header">
+            <div class="chatbot-title-wrap">
+              <i class="fas fa-mosque gold-text"></i>
+              <div>
+                <div class="card-heading-gold" style="font-size:20px">المستشار الإسلامي الذكي (AI)</div>
+                <div class="muted-text">اسأل في الفقه، العقيدة، القرآن، والسيرة طوال العام</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chatbot-suggestions" id="chatbot-suggestions">
+            <button class="wird-chip" onclick="askIslamicBot('ما الحكمة من تشريع الصيام في القرآن؟')">الحكمة من الصيام</button>
+            <button class="wird-chip" onclick="askIslamicBot('كيف يخشع القلب في الصلاة؟')">الخشوع في الصلاة</button>
+            <button class="wird-chip" onclick="askIslamicBot('ما الفرق بين الزكاة والصدقة؟')">الزكاة والصدقة</button>
+            <button class="wird-chip" onclick="askIslamicBot('لماذا كانت غزوة بدر نقطة تحول في الإسلام؟')">غزوة بدر</button>
+          </div>
+
+          <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chat-msg bot">
+              <div class="chat-bubble">
+                أهلاً بيك 🌙 أنا رفيقك في «سِـــــراج». اسألني في الصيام والصلاة والقرآن والسيرة، وهجيبلك الإجابة بمصدرها. ولو مش فاهم قصدك هسألك.
+              </div>
+            </div>
+          </div>
+
+          <form class="chatbot-input-row" onsubmit="handleChatSubmit(event)">
+            <input id="chatbot-input" type="text" class="gold-input" placeholder="اكتب سؤالك الديني هنا...">
+            <button type="submit" id="chatbot-send-btn" class="btn-gold">إرسال</button>
+          </form>
+        </section>
+
+        <!-- 2x2 Daily Knowledge Grid -->
+        <div class="zady-grid">
+          <section class="arch-frame zady-arch-card">
+            <div class="arch-inner zady-arch-inner">
+              <div class="gold-kicker">موقف من السيرة</div>
+              <h2 class="card-heading-gold-lg" id="zady-seerah-title">غزوة بدر الكبرى</h2>
+              <p class="zady-body" id="zady-seerah-body"></p>
+            </div>
+          </section>
+
+          <section class="arch-frame zady-arch-card">
+            <div class="arch-inner zady-arch-inner">
+              <div class="gold-kicker">حكم فقهي موثق</div>
+              <div class="scheherazade-md" id="zady-fiqh-text"></div>
+              <div class="muted-text" id="zady-fiqh-source"></div>
+            </div>
+          </section>
+
+          <section class="glass-card zady-glass-card">
+            <div class="gold-kicker">درس في الأخلاق</div>
+            <h2 class="card-heading-gold-lg" id="zady-akhlaq-title"></h2>
+            <p class="zady-body" id="zady-akhlaq-body"></p>
+          </section>
+
+          <section class="glass-card zady-quiz-card">
+            <div class="gold-kicker">سؤال تفاعلي</div>
+            <div class="quiz-question" id="zady-quiz-q"></div>
+            <div class="quiz-options" id="zady-quiz-options"></div>
+            <div class="quiz-feedback" id="zady-quiz-feedback" hidden></div>
+          </section>
+        </div>
+
+        <button class="btn-outline-gold w-full asma-cta-btn" onclick="openAsmaModal()">
+          أسماء الله الحسنى · اسم اليوم: <strong id="zady-asma-name">الرَّحْمَٰنُ</strong>
+        </button>
+      </section>
+
+      <!-- ==================== 6. المزيد (MORE - QIBLA REMOVED, 3 THEMES) ==================== -->
+      <section id="view-more" class="view">
+        <h2 class="page-title">◆ المزيد ◆</h2>
+
+        <div class="more-tools-grid">
+          <button class="tool-arch-btn ramadan-only" onclick="openToolModal('last10')">
+            <i class="fas fa-moon"></i>
+            <span>العشر الأواخر</span>
+          </button>
+          <button class="tool-arch-btn" onclick="openToolModal('settings')">
+            <i class="fas fa-sliders"></i>
+            <span>إعدادات الموقع</span>
+          </button>
+          <button class="tool-arch-btn" onclick="openToolModal('zakat')">
+            <i class="fas fa-calculator"></i>
+            <span>حاسبة الزكاة</span>
+          </button>
+          <button class="tool-arch-btn" onclick="openThemeChoiceModal(event)">
+            <i class="fas fa-palette"></i>
+            <span>المظهر (<span id="theme-status-label">ليلي</span>)</span>
+          </button>
+          <button class="tool-arch-btn" onclick="switchAdhkarSection('memorial'); navigateTo('adhkar');">
+            <i class="fas fa-heart"></i>
+            <span>صدقة للمتوفي</span>
+          </button>
+          <button class="tool-arch-btn" onclick="openToolModal('about')">
+            <i class="fas fa-building"></i>
+            <span>عن Gaber Group</span>
+          </button>
+        </div>
+
+        <div class="arch-frame greeting-promo-frame ramadan-only">
+          <div class="arch-inner greeting-promo-inner">
+            <div class="ruqaa-lg-gold">رمضان كريم</div>
+            <div class="card-body-text">كارت تهنئة باسمك من Gaber Group</div>
+            <div class="action-pills-row">
+              <button class="btn-gold" onclick="openGreetingModal()">صمم كارتك</button>
+              <a class="btn-outline-gold" id="share-site-link" href="#" target="_blank" rel="noopener">تواصل معنا وشارك</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-credit"><span class="footer-brand">سِـــــراج — رفيق المسلم</span> · مؤسسها ومطورها <span class="gold-text">أحمد خالد جابر</span> · <a href="https://linktr.ee/gaber_group" target="_blank" rel="noopener" class="agency-footer-link">Gaber Group</a></div>
+      <div class="footer-meta">جميع حقوق النشر محفوظة &copy; <span id="footer-year">٢٠٢٦</span></div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Floating Pill Nav WITH SLIDING INDICATOR -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="التنقل السريع">
+    <div class="m-nav-slider" id="m-nav-slider" aria-hidden="true"></div>
+    <button class="m-nav-tab active" data-route="home">
+      <i class="fas fa-house"></i>
+      <span>الرئيسية</span>
+    </button>
+    <button class="m-nav-tab ramadan-only" data-route="imsakiya">
+      <i class="fas fa-calendar-days"></i>
+      <span>الإمساكية</span>
+    </button>
+    <button class="m-nav-tab" data-route="qurani">
+      <i class="fas fa-book-quran"></i>
+      <span>قرآني</span>
+    </button>
+    <button class="m-nav-tab" data-route="adhkar">
+      <i class="fas fa-hands-praying"></i>
+      <span>أذكاري</span>
+    </button>
+    <button class="m-nav-tab" data-route="rafiq">
+      <i class="fas fa-mosque"></i>
+      <span>سِـــــراج</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="app-modal" class="modal-backdrop" hidden>
+    <div class="arch-frame modal-frame" role="dialog" aria-modal="true">
+      <div class="arch-inner modal-inner">
+        <button class="modal-close-btn" onclick="closeModal()" aria-label="إغلاق">&times;</button>
+        <div id="modal-body-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- defer: الترتيب محفوظ، بس مفيش حجب للرسم الأول -->
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="salawat-notifier.js" defer></script>
+  <script src="advisor.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ea1bf7087424026a67f42134615304e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
