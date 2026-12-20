@@ -1,0 +1,47 @@
+سِـــــراج — attribution notices
+==================================
+
+This file carries the attribution notices for third-party material redistributed with this
+repository, as required by the Apache License 2.0 (section 4(d)) and by the SIL Open Font
+License 1.1. See ATTRIBUTIONS.md for the full list of sources and their terms.
+
+1. QCRI / IslamicFaithQA
+   Dataset: IslamicFaithQA (bilingual Arabic/English Islamic QA benchmark)
+   Publisher: Qatar Computing Research Institute (QCRI)
+   Source: https://huggingface.co/datasets/QCRI/IslamicFaithQA
+   Licence: Apache License 2.0 (full text: licenses/Apache-2.0.txt)
+   Used in: kb/docs (3,101 records, source id "qcri")
+   Changes: records were split into question/answer pairs, Arabic-normalised for indexing,
+   and stored gzipped. The answer text is unmodified.
+
+2. NightPrince / islamic-arabic-qa
+   Dataset: Islamic Arabic Q&A
+   Publisher: NightPrince (Hugging Face)
+   Source: https://huggingface.co/datasets/NightPrince/islamic-arabic-qa
+   Licence: Apache License 2.0 (full text: licenses/Apache-2.0.txt)
+   Used in: kb/docs (2,678 records, source id "nightprince")
+   Changes: records were split into question/answer pairs, Arabic-normalised for indexing,
+   and stored gzipped. The answer text is unmodified.
+   Note: the upstream dataset states that part of its content comes from
+   majdelhaj/ar-qa-dataset (https://huggingface.co/datasets/majdelhaj/ar-qa-dataset),
+   which declares no licence. The Apache-2.0 grant above covers the dataset as published
+   by NightPrince; it cannot extend to material whose upstream terms are unstated.
+
+3. Quran-Data-JSON (packaging of the tafsir text)
+   Source: https://github.com/meibassam/Quran-Data-JSON
+   Licence: MIT (full text: licenses/MIT-Quran-Data-JSON.txt)
+   Used in: kb/tafsir and the 6,193 "tafsir" records in kb/docs
+   The tafsir text itself is Al-Tafsir Al-Muyassar, published by مجمع الملك فهد لطباعة
+   المصحف الشريف (King Fahd Complex for the Printing of the Holy Qur'an), which distributes
+   its publications free of charge and publishes no separate open licence.
+
+4. Fonts
+   Amiri, Amiri Quran, Aref Ruqaa, Noto Naskh Arabic, Reem Kufi, Scheherazade New —
+   all under the SIL Open Font License 1.1. The complete licence text and copyright line for
+   each family is in licenses/fonts/.
+
+5. Font Awesome Free
+   Copyright Fonticons, Inc. — https://fontawesome.com
+   Icons: CC BY 4.0 — Fonts: SIL OFL 1.1 — Code: MIT
+   Used in: fonts/fa.css, fonts/fa-solid-subset.woff2, fonts/fa-brands-subset.woff2
+   (a subset containing only the icons this site uses).

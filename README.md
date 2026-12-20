@@ -62,6 +62,8 @@
 │   ├── bank.json.gz         #   بنك أسئلة بالعامية المصرية
 │   └── meta.json.gz         #   إحصاءات الفهرس
 ├── docs/screenshots/        # صور حقيقية من الموقع
+├── licenses/                # نصوص تراخيص المصادر والخطوط + إشعارات الإسناد
+├── ATTRIBUTIONS.md          # كل مصدر في kb/ وحقوقه بكلام واضح
 └── README.md
 ```
 
@@ -94,6 +96,10 @@ python3 -m http.server 8080
 1. ارفع محتويات المجلد كما هي (رفع مباشر) — `_worker.js` لازم يكون في جذر الرفع.
 2. ملفات `kb/**` تفضل مضغوطة وبأسماء `.gz` زي ما هي، و`/kb/` لازم يترد عليها كـ `application/gzip`.
 3. بعد النشر اتأكد من `GET /api/health` إنه راجع `n = 30765` و `shards = 256`، وابعت سؤال لـ `POST /api/ask` وشوف إن الرد فيه `src` (المصدر).
+
+### المصادر وحقوق النشر
+
+محتوى قاعدة المعرفة (`kb/`) متجمّع من مصادر مختلفة، وكل مصدر مذكور بحقوقه بكلام واضح في [ATTRIBUTIONS.md](ATTRIBUTIONS.md). نصوص التراخيص اللي لازم ترفق مع إعادة التوزيع موجودة في `licenses/` (Apache 2.0 + ملف الإشعار، MIT لحزمة التفسير، ونص OFL لكل عائلة خطوط). **المشروع نفسه مش منشور تحت ترخيص مفتوح.**
 
 ---
 
@@ -144,6 +150,10 @@ None are required at runtime. Only CI/CLI deployment uses:
 ### Deployment notes
 
 Upload the folder contents directly (no build step). `_worker.js` must sit at the root of the upload, `kb/**` must stay gzipped with its `.gz` names and be served as `application/gzip`. After deploying, check `GET /api/health` returns `n = 30765` and `shards = 256`, and that `POST /api/ask` answers with a `src` part.
+
+### Sources and licensing
+
+The knowledge base in `kb/` is assembled from several sources, each listed with its terms in plain words in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). The licence texts that must travel with any redistribution are in `licenses/` (Apache 2.0 plus the NOTICE file, MIT for the tafsir packaging, and the OFL text for every font family). **The project itself is not published under an open-source licence.**
 
 ---
 
