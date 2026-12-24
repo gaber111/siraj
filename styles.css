@@ -627,13 +627,13 @@ a {
 }
 
 .quran-verse-sm {
-  font-family: 'Amiri Quran', serif;
+  font-family: 'Hafs', 'Amiri Quran', serif;
   font-size: 22px;
   line-height: 2.1;
 }
 
 .quran-verse-lg {
-  font-family: 'Amiri Quran', serif;
+  font-family: 'Hafs', 'Amiri Quran', serif;
   font-size: 34px;
   line-height: 2.2;
 }
@@ -1328,13 +1328,13 @@ a {
 }
 
 .bismillah-line {
-  font-family: 'Amiri Quran', serif;
+  font-family: 'Hafs', 'Amiri Quran', serif;
   font-size: 26px;
   color: var(--gold-light);
 }
 
 .mushaf-verses-text {
-  font-family: 'Amiri Quran', serif;
+  font-family: 'Hafs', 'Amiri Quran', serif;
   font-size: 28px;
   line-height: 2.5;
   text-align: justify;
@@ -2228,7 +2228,7 @@ a {
 }
 
 .tafsir-ayah-quran {
-  font-family: 'Amiri Quran', serif;
+  font-family: 'Hafs', 'Amiri Quran', serif;
   font-size: 22px;
   line-height: 2;
   color: var(--gold-light);

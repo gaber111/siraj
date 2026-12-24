@@ -206,6 +206,8 @@ globalThis.AdvisorEngine = (function () {
     islamweb: ["الإسلام ويب (islamweb.net)", ""],
     hisn: ["حصن المسلم — سعيد بن علي بن وهف القحطاني", ""],
     tafsir: ["التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف", ""],
+    hadeethenc: ["موسوعة الأحاديث النبوية — HadeethEnc.com", "حديث من موسوعة الأحاديث النبوية بشرحه ودرجته وتخريجه."],
+    islamhouse: ["IslamHouse.com — جمعية خدمة المحتوى الإسلامي باللغات", ""],
     qcri: ["IslamicFaithQA (QCRI) — إجابة معيارية", "مصدر مجمّع من غير رابط أصلي للفتوى."],
     nightprince: ["مصدر مجمّع — NightPrince/islamic-arabic-qa", "مصدر مجمّع من غير رابط أصلي للفتوى."],
   };
@@ -257,7 +259,8 @@ globalThis.AdvisorEngine = (function () {
   /* بحث القاعدة الكبيرة مع توسيع الاستعلام: الكلمات الأصلية بوزن كامل،
      والكلمات المولّدة (مرادفات + تصحيح إملائي) بوزن أقل، والمقام بيفضل على
      كلمات السؤال الأصلية عشان العتبات تفضل زي ما هي. */
-  async function searchBig(q) {
+  async function searchBig(q, range) {
+    const inRange = (id) => !range || (id >= range[0] && id <= range[1]);
     const base = C.tokens(q).slice(0, 14);
     if (!base.length) return [];
     const shards = await Promise.all(base.map((t) => load(`idx/${C.hash(t, meta.shards)}.json`)));
@@ -293,6 +296,7 @@ globalThis.AdvisorEngine = (function () {
       if (arr.length > meta.n * 0.2) return;
       for (const p of arr) {
         const id = p >> 1, inTitle = p & 1;
+        if (!inRange(id)) continue;
         const a = acc.get(id) || { id, w: 0, title: 0 };
         a.w += idf * mult * (inTitle ? 1 : 0.6); if (inTitle) a.title++;
         acc.set(id, a);
@@ -309,8 +313,23 @@ globalThis.AdvisorEngine = (function () {
     }).sort((a, b) => b.score - a.score).slice(0, 5);
   }
   async function doc(id) {
-    const [q, a, src, u] = (await load(`doc/${Math.floor(id / meta.chunk)}.json`))[id % meta.chunk];
-    return { q, a, s: SOURCES[src][0], note: SOURCES[src][1], u };
+    const e = (await load(`doc/${Math.floor(id / meta.chunk)}.json`))[id % meta.chunk];
+    const [q, a, src, u] = e;
+    /* الإصدار: السجل الجديد فيه عنصر خامس (hadeethenc-ar/2 مثلًا). بنحتفظ بيه
+       ونعرضه مع اسم المصدر، لأن شروط المصادر بتطلب إبقاء رقم الإصدار. */
+    const v = typeof e[4] === "string" ? e[4] : "";
+    const author = typeof e[5] === "string" ? e[5] : "";
+    const excerpt = e[6] === 1;
+    const name = (SOURCES[src] || ["مصدر", ""])[0];
+    const raw = v ? v.split("/").pop() : "";
+    /* الإسلام هاوس بيحط تاريخ آخر تحديث كطابع زمني؛ بنعرضه تاريخ مقروء */
+    const label = !raw ? "" : /^\d{9,}$/.test(raw)
+      ? " · آخر تحديث " + new Date(Number(raw) * 1000).toISOString().slice(0, 10)
+      : " · إصدار " + raw;
+    /* صاحب النص أو معدّه زي ما المصدر مسجّله، والنسخة اللي عندنا مقتطف من مقال كامل */
+    let note = (SOURCES[src] || ["", ""])[1];
+    if (excerpt) note = "ده مقتطف من المقال كامل؛ الرابط في المصدر يوديك للنص كله.";
+    return { q, a, s: name + (author ? " — " + author : "") + label, note, u, ver: v, author, excerpt };
   }
 
 
@@ -383,6 +402,8 @@ globalThis.AdvisorEngine = (function () {
 })(typeof window !== "undefined" ? window : globalThis, function (C) {
   "use strict";
   const N = (s) => C.norm(s);
+  /* كلمات بتدل إن السائل عايز حديث بالدرجة والتخريج */
+  const HADITH_INTENT = /(حديث|احاديث|أحاديث|صحة حديث|صحه حديث|ما صحه|ما صحة|صحيح|ضعيف|رواه|تخريج|درجة الحديث|درجه الحديث|اسناد|إسناد|متفق عليه)/;
 
   /* ================== الشخصية ================== */
   /* «رفيق» — راجل مصري بسيط بيفهم في الدين، بيتكلم قليل وبيريح، مش بيتوعّظ ولا بيمثّل.
@@ -1042,6 +1063,23 @@ globalThis.AdvisorEngine = (function () {
     async function lookup(q) {
       const cur = await engine.searchCurated(q);
       const big = cur.length && cur[0].score >= 0.66 ? [] : await engine.searchBig(q);
+
+      /* الأحاديث: قسم الأحاديث (HadeethEnc) بيتبحث لوحده لما السؤال بيطلب حديث،
+         أو لما القاعدة العامة مش لاقية إجابة واثقة. كده سلوك الفتاوى زي ما هو،
+         والأحاديث بتظهر في مكانها. */
+      const nq = N(q);
+      if (HADITH_INTENT.test(nq) || !big.length || big[0].cover < 0.72) {
+        const hr = (engine.meta().ranges || {}).hadeethenc;
+        if (hr) {
+          const hb = await engine.searchBig(q, hr);
+          if (hb.length && hb[0].cover >= (HADITH_INTENT.test(nq) ? 0.6 : 0.72)) {
+            const keep = big.filter((x) => x.id < hr[0] || x.id > hr[1]);
+            big.length = 0;
+            for (const x of hb.slice(0, 3)) big.push(Object.assign({ h: 1 }, x));
+            for (const x of keep) big.push(x);
+          }
+        }
+      }
       return { cur, big };
     }
 
@@ -1210,7 +1248,9 @@ globalThis.AdvisorEngine = (function () {
       }
 
       /* 11) إجابة من القاعدة الكبيرة */
-      if (big.length && big[0].cover >= minBig && big[0].score >= 0.6) {
+      const topB = big[0];
+      const okBig = topB && (topB.h ? (topB.cover >= 0.6 && topB.score >= 0.45) : (topB.cover >= minBig && topB.score >= 0.6));
+      if (okBig) {
         const d = await engine.doc(big[0].id);
         state.asked.push(n);
         const rel = await Promise.all(big.slice(1, 3).filter((x) => x.cover >= 0.6).map((x) => engine.doc(x.id)));
@@ -1376,6 +1416,24 @@ async function getEngine(env, origin) {
   return ENGINE;
 }
 
+async function handleSources(env, origin, request) {
+  try {
+    setKbCtx(env, origin);
+    const meta = await kbLoad("meta.json");
+    if (!meta) return jsonRes({ ok: false, error: "kb" }, 500, request);
+    return jsonRes({
+      ok: true,
+      built_at: meta.built_at || "",
+      version: meta.version || "",
+      n: meta.n,
+      sources: meta.source_info || meta.sources || {},
+      attribution: "/sources",
+    }, 200, request);
+  } catch (err) {
+    return jsonRes({ ok: false, error: "kb" }, 500, request);
+  }
+}
+
 async function handleHealth(env, origin, request) {
   try {
     setKbCtx(env, origin);
@@ -1460,6 +1518,10 @@ export default {
       if (url.pathname === "/api/health") {
         if (request.method !== "GET" && request.method !== "HEAD") return jsonRes({ ok: false, error: "method" }, 405, request);
         return handleHealth(env, url.origin, request);
+      }
+      if (url.pathname === "/api/sources") {
+        if (request.method !== "GET" && request.method !== "HEAD") return jsonRes({ ok: false, error: "method" }, 405, request);
+        return handleSources(env, url.origin, request);
       }
       if (url.pathname === "/api/ask") {
         if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });

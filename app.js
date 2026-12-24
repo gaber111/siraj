@@ -1444,13 +1444,7 @@ async function loadSurah(num) {
   if (bismillah) bismillah.hidden = (num === 1 || num === 9);
 
   const versesEl = document.getElementById("mushaf-verses");
-  if (num === 1) {
-    APP_STATE.surahCache[1] = FATIHA_VERSES;
-    APP_STATE.surahGlobalAyahs[1] = [1, 2, 3, 4, 5, 6, 7];
-    APP_STATE.tafsirCache[1] = FATIHA_TAFSIR;
-    renderVersesArray(FATIHA_VERSES);
-    return;
-  }
+  if (num === 1) APP_STATE.tafsirCache[1] = FATIHA_TAFSIR;
 
   if (APP_STATE.surahCache[num]) {
     renderVersesArray(APP_STATE.surahCache[num]);
@@ -1458,15 +1452,30 @@ async function loadSurah(num) {
   }
 
   versesEl.innerHTML = `<div class="muted-text" style="padding:40px 0">جاري تحميل سورة ${name} من المصحف الشريف...</div>`;
+  /* النص العثماني بقى محلي: quran/surah/N.json — نفس ملف Quran_text.csv
+     اللي جايّ مع خط حفص v20 من مجمع الملك فهد، فالنص والخط بيتبعوا بعض.
+     لو الملف مش موجود بنرجع لخدمة المصحف على الإنترنت. */
   try {
-    const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
-    const json = await res.json();
-    if (json.code === 200 && json.data?.ayahs) {
-      APP_STATE.surahCache[num] = json.data.ayahs.map((a) => a.text);
-      APP_STATE.surahGlobalAyahs[num] = json.data.ayahs.map((a) => a.number);
-      if (APP_STATE.currentSurah === num) {
-        renderVersesArray(APP_STATE.surahCache[num]);
+    let texts = null, globals = null;
+    try {
+      const lr = await fetch(`quran/surah/${num}.json`, { cache: "force-cache" });
+      if (lr.ok) {
+        const lj = await lr.json();
+        if (lj && Array.isArray(lj.ayahs) && lj.ayahs.length) { texts = lj.ayahs; globals = lj.g; }
       }
+    } catch (_) { /* نكمل على الإنترنت */ }
+    if (!texts) {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+      const json = await res.json();
+      if (json.code === 200 && json.data?.ayahs) {
+        texts = json.data.ayahs.map((a) => a.text);
+        globals = json.data.ayahs.map((a) => a.number);
+      }
+    }
+    if (texts) {
+      APP_STATE.surahCache[num] = texts;
+      APP_STATE.surahGlobalAyahs[num] = globals;
+      if (APP_STATE.currentSurah === num) renderVersesArray(texts);
     } else {
       versesEl.innerHTML = `<div class="muted-text">تعذر تحميل السورة الآن.</div>`;
     }

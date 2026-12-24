@@ -1,3 +1,11 @@
+/* خط حفص العثماني v20 — مجمع الملك فهد لطباعة المصحف الشريف، يُستخدم مع نص quran/surah */
+@font-face {
+  font-family: 'Hafs';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(hafs-20.woff2) format('woff2');
+}
 /* خطوط مستضافة محليًا: نفس ملفات Google Fonts (المجموعتان العربية واللاتينية فقط) */
 @font-face {
   font-family: 'Amiri';
